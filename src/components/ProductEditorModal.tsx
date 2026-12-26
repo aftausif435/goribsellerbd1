@@ -35,7 +35,7 @@ export function ProductEditorModal({
   const [shortDescription, setShortDescription] = useState('');
   const [description, setDescription] = useState('');
   const [variantsText, setVariantsText] = useState('Standard');
-  const [imageUrl, setImageUrl] = useState<string>(STUDIO_IMAGE_PRESETS[0].url);
+  const [imageUrl, setImageUrl] = useState<string>('');
   const [customImageInput, setCustomImageInput] = useState('');
   const [specs, setSpecs] = useState<ProductSpec[]>([]);
   const [error, setError] = useState('');
@@ -68,7 +68,7 @@ export function ProductEditorModal({
       setSpecs(product.specs.length > 0 ? product.specs : []);
     } else {
       setName('');
-      setSku(`KG-${Math.floor(100 + Math.random() * 900)}`);
+      setSku(`BV-${Math.floor(100 + Math.random() * 900)}`);
       setCategory(fallbackCategory);
       setStatus('published');
       setPrice('');
@@ -77,12 +77,12 @@ export function ProductEditorModal({
       setBadge('');
       setShortDescription('');
       setDescription('');
-      setVariantsText('Standard');
-      setImageUrl(STUDIO_IMAGE_PRESETS[0].url);
+      setVariantsText('Physical Trade');
+      setImageUrl('');
       setCustomImageInput('');
       setSpecs([
-        { label: 'Material', value: '' },
-        { label: 'Dimensions', value: '' },
+        { label: 'Rarity', value: '' },
+        { label: 'Fruit Type', value: '' },
       ]);
     }
   }, [open, product, fallbackCategory]);
@@ -536,6 +536,18 @@ export function ProductEditorModal({
                         className="sr-only"
                       />
                     </label>
+                    {imageUrl && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setImageUrl('');
+                          setCustomImageInput('');
+                        }}
+                        className="inline-flex h-11 items-center rounded-md border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-red-600 hover:border-red-300 hover:bg-red-50"
+                      >
+                        Remove Image
+                      </button>
+                    )}
                   </div>
 
                   <div className="flex gap-2">

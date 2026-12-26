@@ -1,5 +1,5 @@
 import { Package } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BUNDLED_IMAGE_MAP } from '../data/seed';
 
 interface SmartImageProps {
@@ -9,6 +9,27 @@ interface SmartImageProps {
   fallbackTitle?: string;
 }
 
+const LEGACY_HOME_IMAGE_KEYS = [
+  'preset:desk-lamp',
+  'preset:mug-set',
+  'preset:canvas-tote',
+  'preset:pourover',
+  'preset:merino-throw',
+  'preset:desk-clock',
+];
+
+function resolveSafeSrc(src: string): string {
+  const trimmed = (src || '').trim();
+  if (!trimmed) return '';
+  if (
+    LEGACY_HOME_IMAGE_KEYS.includes(trimmed) ||
+    trimmed.includes('/src/assets/images/product_')
+  ) {
+    return '';
+  }
+  return BUNDLED_IMAGE_MAP[trimmed] || trimmed;
+}
+
 export function SmartImage({
   src,
   alt,
@@ -16,7 +37,11 @@ export function SmartImage({
   fallbackTitle,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
-  const resolvedSrc = BUNDLED_IMAGE_MAP[src] || src;
+  const resolvedSrc = resolveSafeSrc(src);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
 
   if (!resolvedSrc || failed) {
     return (

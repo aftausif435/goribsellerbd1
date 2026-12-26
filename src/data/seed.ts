@@ -6,14 +6,7 @@ import doughImg from '../assets/images/fruit_dough_awakened_1798287336351.jpg';
 import buddhaImg from '../assets/images/fruit_buddha_raid_1798287336548.jpg';
 import darkbladeImg from '../assets/images/pass_darkblade_gamepass_1798287336459.jpg';
 
-// Legacy imports retained so any existing Firestore records keep rendering cleanly
-import deskLampImg from '../assets/images/product_desk_lamp_1798273906740.jpg';
-import mugSetImg from '../assets/images/product_stoneware_mug_set_1798273906442.jpg';
-import canvasToteImg from '../assets/images/product_canvas_tote_1798273908217.jpg';
-import pouroverImg from '../assets/images/product_pourover_carafe_1798273908168.jpg';
-import merinoThrowImg from '../assets/images/product_merino_throw_1798273908807.jpg';
-import deskClockImg from '../assets/images/product_steel_desk_clock_1798273903843.jpg';
-
+// Bundled Blox Fruits optional preset artworks (never shown automatically unless assigned)
 export const BUNDLED_IMAGE_MAP: Record<string, string> = {
   'preset:kitsune': kitsuneImg,
   'preset:dragon': dragonImg,
@@ -27,18 +20,6 @@ export const BUNDLED_IMAGE_MAP: Record<string, string> = {
   '/src/assets/images/fruit_dough_awakened_1798287336351.jpg': doughImg,
   '/src/assets/images/fruit_buddha_raid_1798287336548.jpg': buddhaImg,
   '/src/assets/images/pass_darkblade_gamepass_1798287336459.jpg': darkbladeImg,
-  'preset:desk-lamp': deskLampImg,
-  'preset:mug-set': mugSetImg,
-  'preset:canvas-tote': canvasToteImg,
-  'preset:pourover': pouroverImg,
-  'preset:merino-throw': merinoThrowImg,
-  'preset:desk-clock': deskClockImg,
-  '/src/assets/images/product_desk_lamp_1798273906740.jpg': deskLampImg,
-  '/src/assets/images/product_stoneware_mug_set_1798273906442.jpg': mugSetImg,
-  '/src/assets/images/product_canvas_tote_1798273908217.jpg': canvasToteImg,
-  '/src/assets/images/product_pourover_carafe_1798273908168.jpg': pouroverImg,
-  '/src/assets/images/product_merino_throw_1798273908807.jpg': merinoThrowImg,
-  '/src/assets/images/product_steel_desk_clock_1798273903843.jpg': deskClockImg,
 };
 
 export function toStoredImageKey(src: string): string {

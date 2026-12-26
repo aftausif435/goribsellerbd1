@@ -148,9 +148,9 @@ export default function App() {
 
   const isAdmin = isOwnerAdminUser(user);
 
-  // Store state (synced with Firestore)
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [hasRemoteProducts, setHasRemoteProducts] = useState(false);
+  // Store state (synced with Firestore — never flashes sample/AI items on load)
+  const [products, setProducts] = useState<Product[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
   const [orders, setOrders] = useState<Order[]>([]);
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
 
@@ -286,12 +286,11 @@ export default function App() {
     const unsubscribe = onSnapshot(
       productsQuery,
       (snapshot) => {
+        setCatalogLoading(false);
         if (snapshot.empty) {
-          setHasRemoteProducts(false);
-          setProducts(isAdmin ? [] : INITIAL_PRODUCTS);
+          setProducts([]);
           return;
         }
-        setHasRemoteProducts(true);
         const list: Product[] = snapshot.docs.map((docSnap) => {
           const d = docSnap.data();
           return {
@@ -333,6 +332,7 @@ export default function App() {
         setProducts(list);
       },
       (error) => {
+        setCatalogLoading(false);
         if (isAdmin) {
           handleFirestoreError(error, OperationType.LIST, 'products');
         } else {
@@ -919,12 +919,6 @@ export default function App() {
                     <span>Saved only</span>
                   </>
                 )}
-                {!hasRemoteProducts && (
-                  <>
-                    <span className="mx-1.5" aria-hidden="true">·</span>
-                    <span>Preview stock</span>
-                  </>
-                )}
               </p>
             </div>
 
@@ -1013,25 +1007,50 @@ export default function App() {
           </div>
 
           {/* 3-Column Product Grid */}
-          {filteredProducts.length === 0 ? (
+          {catalogLoading ? (
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[0, 1, 2].map((idx) => (
+                <div
+                  key={idx}
+                  aria-hidden="true"
+                  className="rounded-xl border border-[#1F2D4A] bg-[#111A2E] p-3.5"
+                >
+                  <div className="aspect-[4/3] w-full animate-pulse rounded-lg bg-[#141E33]" />
+                  <div className="mt-4 h-3 w-24 animate-pulse rounded bg-[#1F2D4A]" />
+                  <div className="mt-2 h-5 w-2/3 animate-pulse rounded bg-[#1F2D4A]" />
+                  <div className="mt-2 h-3.5 w-full animate-pulse rounded bg-[#1F2D4A]/70" />
+                  <div className="mt-5 flex items-center justify-between">
+                    <div className="h-5 w-16 animate-pulse rounded bg-[#1F2D4A]" />
+                    <div className="h-9 w-24 animate-pulse rounded-lg bg-[#1F2D4A]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
             <div className="mt-12 rounded-xl border border-dashed border-[#2A3B5E] bg-[#111A2E] px-6 py-16 text-center">
               <p className="font-display text-base font-semibold text-[#F8FAFC]">
-                No matching fruits or passes found
+                {publishedProducts.length === 0
+                  ? 'No stock published yet'
+                  : 'No matching fruits or passes found'}
               </p>
               <p className="mt-1 text-sm text-[#94A3B8]">
-                Try clearing your search or category filter.
+                {publishedProducts.length === 0
+                  ? 'New Blox Fruits listings are being added soon. Please check back shortly.'
+                  : 'Try clearing your search or category filter.'}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('All');
-                  setShowSavedOnly(false);
-                }}
-                className="mt-5 min-h-[40px] rounded-lg bg-[#F59E0B] px-4 text-sm font-semibold text-[#0B1120] hover:bg-[#D97706]"
-              >
-                Reset Filters
-              </button>
+              {publishedProducts.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('All');
+                    setShowSavedOnly(false);
+                  }}
+                  className="mt-5 min-h-[40px] rounded-lg bg-[#F59E0B] px-4 text-sm font-semibold text-[#0B1120] hover:bg-[#D97706]"
+                >
+                  Reset Filters
+                </button>
+              )}
             </div>
           ) : (
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

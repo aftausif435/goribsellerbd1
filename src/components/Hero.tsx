@@ -36,7 +36,11 @@ export function Hero({
     >
       <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left column: Focal copy & primary CTA */}
-        <div className="flex flex-col justify-between py-2 lg:col-span-5">
+        <div
+          className={`flex flex-col justify-between py-2 ${
+            lead ? 'lg:col-span-5' : 'lg:col-span-8'
+          }`}
+        >
           <div>
             <p className="text-xs font-semibold tracking-[0.04em] text-[#F59E0B]">
               {eyebrow || 'Roblox Blox Fruits · Verified Stock & Fast Trades'}
@@ -77,7 +81,7 @@ export function Hero({
           <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#1F2D4A] pt-6">
             <div>
               <p className="font-display text-xl font-bold tabular-nums text-[#F8FAFC]">
-                {featuredProducts.length > 0 ? '15 min' : '—'}
+                15 min
               </p>
               <p className="mt-0.5 text-xs text-[#94A3B8]">Avg. handoff</p>
             </div>
@@ -96,7 +100,7 @@ export function Hero({
           </div>
         </div>
 
-        {/* Right column: Cohesive Blox Fruits artwork showcase */}
+        {/* Right column: Live product artwork showcase (only shown once products are loaded) */}
         {lead && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             <button
