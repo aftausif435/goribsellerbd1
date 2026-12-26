@@ -1,12 +1,20 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
 
 export const ADMIN_EMAIL = 'aftausif435@gmail.com';
 
+const firebaseConfig = {
+  apiKey: 'AIzaSyDOs0EwQXrzLdDsyKUOH1QqbD5PQ20G1W8',
+  authDomain: 'gemini-helium-42a6c.firebaseapp.com',
+  projectId: 'gemini-helium-42a6c',
+  storageBucket: 'gemini-helium-42a6c.firebasestorage.app',
+  messagingSenderId: '20255895834',
+  appId: '1:20255895834:web:4e014b0ba383989e173ca3',
+};
+
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
