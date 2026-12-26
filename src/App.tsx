@@ -118,6 +118,13 @@ function serializeSettings(next: StoreSettings) {
       .slice(0, 30)
       .map((c) => c.trim().slice(0, 60))
       .filter(Boolean),
+    heroEyebrow: (next.heroEyebrow ?? DEFAULT_SETTINGS.heroEyebrow ?? '').trim().slice(0, 120),
+    heroTitle: (next.heroTitle ?? DEFAULT_SETTINGS.heroTitle ?? '').trim().slice(0, 160),
+    heroSubtitle: (next.heroSubtitle ?? DEFAULT_SETTINGS.heroSubtitle ?? '').trim().slice(0, 420),
+    heroButtonText: (next.heroButtonText ?? DEFAULT_SETTINGS.heroButtonText ?? '').trim().slice(0, 48),
+    collectionTitle: (next.collectionTitle ?? DEFAULT_SETTINGS.collectionTitle ?? '').trim().slice(0, 80),
+    storyTitle: (next.storyTitle ?? DEFAULT_SETTINGS.storyTitle ?? '').trim().slice(0, 160),
+    storyBody: (next.storyBody ?? DEFAULT_SETTINGS.storyBody ?? '').trim().slice(0, 1000),
     updatedAt: serverTimestamp(),
   };
 }
@@ -226,6 +233,34 @@ export default function App() {
           categories: Array.isArray(data.categories) && data.categories.length > 0
             ? data.categories.map(String)
             : [...PRODUCT_CATEGORIES],
+          heroEyebrow:
+            typeof data.heroEyebrow === 'string'
+              ? data.heroEyebrow
+              : DEFAULT_SETTINGS.heroEyebrow,
+          heroTitle:
+            typeof data.heroTitle === 'string'
+              ? data.heroTitle
+              : DEFAULT_SETTINGS.heroTitle,
+          heroSubtitle:
+            typeof data.heroSubtitle === 'string'
+              ? data.heroSubtitle
+              : DEFAULT_SETTINGS.heroSubtitle,
+          heroButtonText:
+            typeof data.heroButtonText === 'string'
+              ? data.heroButtonText
+              : DEFAULT_SETTINGS.heroButtonText,
+          collectionTitle:
+            typeof data.collectionTitle === 'string'
+              ? data.collectionTitle
+              : DEFAULT_SETTINGS.collectionTitle,
+          storyTitle:
+            typeof data.storyTitle === 'string'
+              ? data.storyTitle
+              : DEFAULT_SETTINGS.storyTitle,
+          storyBody:
+            typeof data.storyBody === 'string'
+              ? data.storyBody
+              : DEFAULT_SETTINGS.storyBody,
         });
       } catch (error) {
         console.warn('Using default store settings:', error);
@@ -850,6 +885,10 @@ export default function App() {
         <Hero
           featuredProducts={publishedProducts}
           currencySymbol={settings.currencySymbol}
+          eyebrow={settings.heroEyebrow}
+          title={settings.heroTitle}
+          subtitle={settings.heroSubtitle}
+          buttonText={settings.heroButtonText}
           onShopClick={() => scrollToSection('collection')}
           onStoryClick={() => scrollToSection('story')}
           onSelectProduct={(product) => setActiveProduct(product)}
@@ -863,7 +902,7 @@ export default function App() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-medium tracking-[-0.02em] text-[#111827] sm:text-4xl">
-                Featured Collection
+                {settings.collectionTitle || 'Featured Collection'}
               </h2>
               <p className="mt-1.5 text-sm text-[#525866]">
                 <span className="tabular-nums">{filteredProducts.length}</span>{' '}
@@ -1015,6 +1054,8 @@ export default function App() {
           storeName={settings.storeName}
           currencySymbol={settings.currencySymbol}
           freeShippingThreshold={settings.freeShippingThreshold}
+          storyTitle={settings.storyTitle}
+          storyBody={settings.storyBody}
           onShopClick={() => scrollToSection('collection')}
         />
       </main>

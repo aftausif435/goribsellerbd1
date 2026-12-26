@@ -1220,6 +1220,153 @@ export function AdminPanel({
                   </label>
                 </div>
 
+                {/* Homepage Text Editor */}
+                <div className="space-y-4 border-t border-[#E5E7EB] pt-5">
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#111827]">
+                      Homepage Text
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#525866]">
+                      Customize your main storefront headline, description, and section titles in English or Bangla.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label htmlFor="adm-hero-eyebrow" className="block text-xs font-medium text-[#111827]">
+                      Small Top Label
+                    </label>
+                    <input
+                      id="adm-hero-eyebrow"
+                      type="text"
+                      value={draftSettings.heroEyebrow ?? ''}
+                      onChange={(e) =>
+                        setDraftSettings({
+                          ...draftSettings,
+                          heroEyebrow: e.target.value,
+                        })
+                      }
+                      placeholder="Winter Collection · Everyday Home Goods"
+                      className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="adm-hero-title" className="block text-xs font-medium text-[#111827]">
+                      Main Hero Headline
+                    </label>
+                    <input
+                      id="adm-hero-title"
+                      type="text"
+                      value={draftSettings.heroTitle ?? ''}
+                      onChange={(e) =>
+                        setDraftSettings({
+                          ...draftSettings,
+                          heroTitle: e.target.value,
+                        })
+                      }
+                      placeholder="Quiet, durable objects for daily living."
+                      className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="adm-hero-subtitle" className="block text-xs font-medium text-[#111827]">
+                      Hero Description
+                    </label>
+                    <textarea
+                      id="adm-hero-subtitle"
+                      rows={2}
+                      value={draftSettings.heroSubtitle ?? ''}
+                      onChange={(e) =>
+                        setDraftSettings({
+                          ...draftSettings,
+                          heroSubtitle: e.target.value,
+                        })
+                      }
+                      placeholder="Short introduction below your main headline..."
+                      className="mt-1.5 w-full rounded-md border border-[#E5E7EB] px-3 py-2 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="adm-hero-btn" className="block text-xs font-medium text-[#111827]">
+                        Hero Button Text
+                      </label>
+                      <input
+                        id="adm-hero-btn"
+                        type="text"
+                        value={draftSettings.heroButtonText ?? ''}
+                        onChange={(e) =>
+                          setDraftSettings({
+                            ...draftSettings,
+                            heroButtonText: e.target.value,
+                          })
+                        }
+                        placeholder="Shop Collection"
+                        className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="adm-col-title" className="block text-xs font-medium text-[#111827]">
+                        Collection Section Title
+                      </label>
+                      <input
+                        id="adm-col-title"
+                        type="text"
+                        value={draftSettings.collectionTitle ?? ''}
+                        onChange={(e) =>
+                          setDraftSettings({
+                            ...draftSettings,
+                            collectionTitle: e.target.value,
+                          })
+                        }
+                        placeholder="Featured Collection"
+                        className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="adm-story-title" className="block text-xs font-medium text-[#111827]">
+                      About / Story Heading
+                    </label>
+                    <input
+                      id="adm-story-title"
+                      type="text"
+                      value={draftSettings.storyTitle ?? ''}
+                      onChange={(e) =>
+                        setDraftSettings({
+                          ...draftSettings,
+                          storyTitle: e.target.value,
+                        })
+                      }
+                      placeholder="Built for fewer, better things in everyday spaces."
+                      className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="adm-story-body" className="block text-xs font-medium text-[#111827]">
+                      About / Story Paragraph
+                    </label>
+                    <textarea
+                      id="adm-story-body"
+                      rows={3}
+                      value={draftSettings.storyBody ?? ''}
+                      onChange={(e) =>
+                        setDraftSettings({
+                          ...draftSettings,
+                          storyBody: e.target.value,
+                        })
+                      }
+                      placeholder="Tell customers about your store and products..."
+                      className="mt-1.5 w-full rounded-md border border-[#E5E7EB] px-3 py-2 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
                 <div className="pt-2">
                   <button
                     type="submit"

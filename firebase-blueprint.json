@@ -54,6 +54,13 @@
         "bannerText": { "type": "string", "maxLength": 240 },
         "showBanner": { "type": "boolean" },
         "categories": { "type": "array" },
+        "heroEyebrow": { "type": "string", "maxLength": 120 },
+        "heroTitle": { "type": "string", "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 420 },
+        "heroButtonText": { "type": "string", "maxLength": 48 },
+        "collectionTitle": { "type": "string", "maxLength": 80 },
+        "storyTitle": { "type": "string", "maxLength": 160 },
+        "storyBody": { "type": "string", "maxLength": 1000 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["storeName", "currencySymbol", "freeShippingThreshold", "flatShippingFee", "contactEmail", "bannerText", "showBanner", "categories", "updatedAt"]

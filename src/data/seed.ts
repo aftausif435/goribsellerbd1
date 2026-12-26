@@ -72,6 +72,15 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   bannerText: 'Free standard shipping on orders over $120. Cash on Delivery available.',
   showBanner: true,
   categories: [...PRODUCT_CATEGORIES],
+  heroEyebrow: 'Winter Collection · Everyday Home Goods',
+  heroTitle: 'Quiet, durable objects for daily living.',
+  heroSubtitle:
+    'Thoughtfully made lighting, stoneware, textiles, and carry essentials designed to outlast trends and earn their place on your desk or table.',
+  heroButtonText: 'Shop Collection',
+  collectionTitle: 'Featured Collection',
+  storyTitle: 'Built for fewer, better things in everyday spaces.',
+  storyBody:
+    'We partner with small workshops to bring honest materials—brushed aluminum, high-fired stoneware, waxed cotton canvas, and extra-fine merino wool—directly to your doorstep without retail markups or seasonal noise. Every piece is made to handle daily use and age quietly over time.',
 };
 
 export const INITIAL_PRODUCTS: Product[] = [

@@ -74,6 +74,13 @@ export interface StoreSettings {
   bannerText: string;
   showBanner: boolean;
   categories?: string[];
+  heroEyebrow?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroButtonText?: string;
+  collectionTitle?: string;
+  storyTitle?: string;
+  storyBody?: string;
 }
 
 export type SortOption = 'featured' | 'price_asc' | 'price_desc' | 'name_asc';

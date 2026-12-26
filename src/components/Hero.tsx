@@ -6,6 +6,10 @@ import { SmartImage } from './SmartImage';
 interface HeroProps {
   featuredProducts: Product[];
   currencySymbol: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
   onShopClick: () => void;
   onStoryClick: () => void;
   onSelectProduct: (product: Product) => void;
@@ -14,6 +18,10 @@ interface HeroProps {
 export function Hero({
   featuredProducts,
   currencySymbol,
+  eyebrow,
+  title,
+  subtitle,
+  buttonText,
   onShopClick,
   onStoryClick,
   onSelectProduct,
@@ -31,7 +39,7 @@ export function Hero({
         <div className="flex flex-col justify-between py-2 lg:col-span-5">
           <div>
             <p className="text-xs font-medium tracking-[0.04em] text-[#525866]">
-              Winter Collection · Everyday Home Goods
+              {eyebrow || 'Winter Collection · Everyday Home Goods'}
             </p>
             <h1
               className="mt-4 font-display text-[#111827] font-medium leading-[1.08] tracking-[-0.02em]"
@@ -40,10 +48,11 @@ export function Hero({
                 textWrap: 'balance',
               }}
             >
-              Quiet, durable objects for daily living.
+              {title || 'Quiet, durable objects for daily living.'}
             </h1>
             <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.65] text-[#525866] sm:text-base">
-              Thoughtfully made lighting, stoneware, textiles, and carry essentials designed to outlast trends and earn their place on your desk or table.
+              {subtitle ||
+                'Thoughtfully made lighting, stoneware, textiles, and carry essentials designed to outlast trends and earn their place on your desk or table.'}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -52,7 +61,7 @@ export function Hero({
                 onClick={onShopClick}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F4C81] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0B3A63] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] focus-visible:ring-offset-2"
               >
-                Shop Collection
+                {buttonText || 'Shop Collection'}
                 <ArrowRight className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
               </button>
               <button

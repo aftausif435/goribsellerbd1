@@ -4,6 +4,8 @@ interface StorySectionProps {
   storeName: string;
   currencySymbol: string;
   freeShippingThreshold: number;
+  storyTitle?: string;
+  storyBody?: string;
   onShopClick: () => void;
 }
 
@@ -11,6 +13,8 @@ export function StorySection({
   storeName,
   currencySymbol,
   freeShippingThreshold,
+  storyTitle,
+  storyBody,
   onShopClick,
 }: StorySectionProps) {
   return (
@@ -25,17 +29,14 @@ export function StorySection({
               className="mt-3 font-display text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-[#111827] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Built for fewer, better things in everyday spaces.
+              {storyTitle || 'Built for fewer, better things in everyday spaces.'}
             </h2>
           </div>
 
           <div className="lg:col-span-7">
             <p className="max-w-[62ch] text-[15px] leading-[1.75] text-[#525866] sm:text-base">
-              We partner with small workshops to bring honest materials—brushed
-              aluminum, high-fired stoneware, waxed cotton canvas, and extra-fine
-              merino wool—directly to your doorstep without retail markups or
-              seasonal noise. Every piece is made to handle daily use and age
-              quietly over time.
+              {storyBody ||
+                'We partner with small workshops to bring honest materials—brushed aluminum, high-fired stoneware, waxed cotton canvas, and extra-fine merino wool—directly to your doorstep without retail markups or seasonal noise. Every piece is made to handle daily use and age quietly over time.'}
             </p>
             <button
               type="button"
