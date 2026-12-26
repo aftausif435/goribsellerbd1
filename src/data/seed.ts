@@ -65,11 +65,11 @@ export const STUDIO_IMAGE_PRESETS = [
 ] as const;
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  storeName: 'BloxVault BD',
+  storeName: 'GoribSellersBD',
   currencySymbol: '৳',
   freeShippingThreshold: 1500,
   flatShippingFee: 0,
-  contactEmail: 'support@bloxvaultbd.example',
+  contactEmail: 'support@goribsellersbd.example',
   bannerText:
     'In-game trading open now · Fast delivery across Second Sea & Third Sea private servers.',
   showBanner: true,

@@ -184,7 +184,7 @@ export function AdminPanel({
     e.preventDefault();
     onUpdateSettings({
       ...draftSettings,
-      storeName: draftSettings.storeName.trim() || 'BloxVault BD',
+      storeName: draftSettings.storeName.trim() || 'GoribSellersBD',
       currencySymbol: draftSettings.currencySymbol.trim() || '৳',
       freeShippingThreshold: Math.max(
         0,

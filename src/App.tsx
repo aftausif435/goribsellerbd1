@@ -104,7 +104,7 @@ function serializeProduct(product: Product) {
 
 function serializeSettings(next: StoreSettings) {
   return {
-    storeName: (next.storeName || 'BloxVault BD').trim().slice(0, 80),
+    storeName: (next.storeName || 'GoribSellersBD').trim().slice(0, 80),
     currencySymbol: (next.currencySymbol || '৳').trim().slice(0, 8),
     freeShippingThreshold: Math.max(0, Number(next.freeShippingThreshold) || 0),
     flatShippingFee: Math.max(0, Number(next.flatShippingFee) || 0),
