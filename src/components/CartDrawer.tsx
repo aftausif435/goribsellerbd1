@@ -189,7 +189,7 @@ export function CartDrawer({
               <span className="font-medium text-[#111827]">
                 Preparing Shipment
               </span>
-              . You can view and update its status anytime inside Admin Panel.
+              . We have saved your receipt and will contact you shortly to confirm delivery.
             </p>
 
             <div className="mt-6 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] p-4 text-sm">

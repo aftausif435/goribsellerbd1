@@ -107,10 +107,34 @@ export function ProductEditorModal({
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImageUrl(reader.result);
+      if (typeof reader.result !== 'string') return;
+      const img = new Image();
+      img.onload = () => {
+        const maxWidth = 900;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          setImageUrl(reader.result as string);
+          setCustomImageInput('');
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.78);
+        if (compressed.length > 520000) {
+          setError('Image is too large for cloud storage. Please use a smaller photo or image URL.');
+          return;
+        }
+        setError('');
+        setImageUrl(compressed);
         setCustomImageInput('');
-      }
+      };
+      img.onerror = () => {
+        setError('Could not process that image file.');
+      };
+      img.src = reader.result;
     };
     reader.readAsDataURL(file);
   };

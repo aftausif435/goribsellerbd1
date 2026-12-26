@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Layers,
   LayoutDashboard,
+  LogOut,
   Package,
   Pencil,
   Plus,
@@ -35,7 +36,9 @@ interface AdminPanelProps {
   products: Product[];
   orders: Order[];
   settings: StoreSettings;
+  adminEmail: string;
   onExitAdmin: () => void;
+  onSignOut: () => void;
   onSaveProduct: (product: Product, isNew: boolean) => void;
   onAddSlots: (count: number) => void;
   onDuplicateProduct: (product: Product) => void;
@@ -57,7 +60,9 @@ export function AdminPanel({
   products,
   orders,
   settings,
+  adminEmail,
   onExitAdmin,
+  onSignOut,
   onSaveProduct,
   onAddSlots,
   onDuplicateProduct,
@@ -346,8 +351,16 @@ export function AdminPanel({
             <ExternalLink className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
             View Storefront
           </button>
-          <p className="mt-2 px-3 text-xs leading-relaxed text-[#6B7280]">
-            Local browser mode · Free access
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="mt-1 flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 text-sm font-medium text-[#525866] transition-colors hover:bg-red-50 hover:text-red-700"
+          >
+            <LogOut className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
+            Sign Out
+          </button>
+          <p className="mt-2 truncate px-3 text-xs text-[#6B7280]" title={adminEmail}>
+            Owner: {adminEmail}
           </p>
         </div>
       </aside>
@@ -389,6 +402,14 @@ export function AdminPanel({
             >
               <Plus className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
               Add Product
+            </button>
+            <button
+              type="button"
+              onClick={onSignOut}
+              aria-label="Sign out"
+              className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#525866] hover:border-red-200 hover:bg-red-50 hover:text-red-700 lg:hidden"
+            >
+              <LogOut className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
         </header>

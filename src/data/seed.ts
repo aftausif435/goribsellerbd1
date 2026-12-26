@@ -7,6 +7,12 @@ import merinoThrowImg from '../assets/images/product_merino_throw_1798273908807.
 import deskClockImg from '../assets/images/product_steel_desk_clock_1798273903843.jpg';
 
 export const BUNDLED_IMAGE_MAP: Record<string, string> = {
+  'preset:desk-lamp': deskLampImg,
+  'preset:mug-set': mugSetImg,
+  'preset:canvas-tote': canvasToteImg,
+  'preset:pourover': pouroverImg,
+  'preset:merino-throw': merinoThrowImg,
+  'preset:desk-clock': deskClockImg,
   '/src/assets/images/product_desk_lamp_1798273906740.jpg': deskLampImg,
   '/src/assets/images/product_stoneware_mug_set_1798273906442.jpg': mugSetImg,
   '/src/assets/images/product_canvas_tote_1798273908217.jpg': canvasToteImg,
@@ -14,6 +20,13 @@ export const BUNDLED_IMAGE_MAP: Record<string, string> = {
   '/src/assets/images/product_merino_throw_1798273908807.jpg': merinoThrowImg,
   '/src/assets/images/product_steel_desk_clock_1798273903843.jpg': deskClockImg,
 };
+
+export function toStoredImageKey(src: string): string {
+  const match = Object.entries(BUNDLED_IMAGE_MAP).find(
+    ([key, val]) => key.startsWith('preset:') && val === src
+  );
+  return match ? match[0] : src;
+}
 
 export const PRODUCT_CATEGORIES = [
   'Lighting',

@@ -4,14 +4,14 @@ interface StorySectionProps {
   storeName: string;
   currencySymbol: string;
   freeShippingThreshold: number;
-  onOpenManager: () => void;
+  onShopClick: () => void;
 }
 
 export function StorySection({
   storeName,
   currencySymbol,
   freeShippingThreshold,
-  onOpenManager,
+  onShopClick,
 }: StorySectionProps) {
   return (
     <section id="story" className="border-t border-[#E5E7EB] bg-white">
@@ -34,16 +34,15 @@ export function StorySection({
               We partner with small workshops to bring honest materials—brushed
               aluminum, high-fired stoneware, waxed cotton canvas, and extra-fine
               merino wool—directly to your doorstep without retail markups or
-              seasonal noise. Every piece is ready to customize inside the Store
-              Manager so you can replace products, currency, and shipping rates
-              in seconds.
+              seasonal noise. Every piece is made to handle daily use and age
+              quietly over time.
             </p>
             <button
               type="button"
-              onClick={onOpenManager}
+              onClick={onShopClick}
               className="mt-6 inline-flex min-h-[40px] items-center text-sm font-medium text-[#0F4C81] underline decoration-[#0F4C81]/30 underline-offset-4 transition-colors hover:decoration-[#0F4C81] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81]"
             >
-              Open Admin Panel to manage products and add more slots
+              Explore the full collection
             </button>
           </div>
         </div>
@@ -68,20 +67,19 @@ export function StorySection({
               02. Simple Checkout
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#525866]">
-              No mandatory account walls. Customers can place orders using Cash
-              on Delivery or Direct Bank Transfer and immediately receive an
+              No mandatory account walls. Place orders quickly with Cash on
+              Delivery or Direct Bank Transfer and immediately receive an
               itemized order receipt.
             </p>
           </div>
 
           <div>
             <h3 className="text-sm font-semibold text-[#111827]">
-              03. Ready to Customize
+              03. 30-Day Easy Returns
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#525866]">
-              Add new products, upload your own photos, update inventory, and
-              track fulfillment directly in the browser—completely free with no
-              platform fees.
+              Unused pieces in original packaging can be returned or exchanged
+              within 30 days of delivery with straightforward support.
             </p>
           </div>
         </div>

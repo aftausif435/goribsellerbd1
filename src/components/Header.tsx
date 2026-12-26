@@ -7,7 +7,6 @@ interface HeaderProps {
   bannerText: string;
   onDismissBanner: () => void;
   onOpenCart: () => void;
-  onOpenManager: () => void;
   onNavigateSection: (sectionId: string) => void;
 }
 
@@ -18,7 +17,6 @@ export function Header({
   bannerText,
   onDismissBanner,
   onOpenCart,
-  onOpenManager,
   onNavigateSection,
 }: HeaderProps) {
   return (
@@ -54,7 +52,7 @@ export function Header({
           {storeName}
         </a>
 
-        {/* Zone 2: 4 clean single-line navigation links */}
+        {/* Zone 2: Customer-only navigation links (zero admin exposure) */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#525866]"
@@ -89,24 +87,10 @@ export function Header({
           >
             Contact
           </a>
-          <button
-            type="button"
-            onClick={onOpenManager}
-            className="hover:text-[#111827] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81]"
-          >
-            Admin Panel
-          </button>
         </nav>
 
-        {/* Zone 3: 1 primary action (plus mobile Admin access) */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenManager}
-            className="text-sm font-medium text-[#525866] hover:text-[#111827] hover:underline underline-offset-4 whitespace-nowrap shrink-0 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81]"
-          >
-            Admin
-          </button>
+        {/* Zone 3: 1 primary action */}
+        <div className="flex items-center shrink-0">
           <button
             type="button"
             onClick={onOpenCart}

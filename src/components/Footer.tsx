@@ -4,7 +4,6 @@ interface FooterProps {
   storeName: string;
   contactEmail: string;
   onNavigateSection: (sectionId: string) => void;
-  onOpenManager: () => void;
   onOpenCart: () => void;
 }
 
@@ -12,7 +11,6 @@ export function Footer({
   storeName,
   contactEmail,
   onNavigateSection,
-  onOpenManager,
   onOpenCart,
 }: FooterProps) {
   const [email, setEmail] = useState('');
@@ -78,15 +76,6 @@ export function Footer({
                   Shopping Bag
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenManager}
-                  className="hover:text-[#111827] transition-colors"
-                >
-                  Admin Panel
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -132,7 +121,7 @@ export function Footer({
 
         <div className="mt-12 flex flex-col items-start justify-between gap-2 border-t border-[#E5E7EB] pt-6 text-xs text-[#525866] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {storeName}. All rights reserved.</p>
-          <p>Free storefront data is saved locally in your browser.</p>
+          <p>Secure checkout · Cash on Delivery & Bank Transfer</p>
         </div>
       </div>
     </footer>

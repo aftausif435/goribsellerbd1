@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A storefront product or private admin draft slot.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "shortDescription": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "image": { "type": "string", "maxLength": 550000 },
+        "variants": { "type": "array" },
+        "specs": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "category", "status", "price", "stock", "shortDescription", "description", "image", "variants", "specs", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer checkout order containing PII restricted strictly to admins.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["Preparing", "Shipped", "Delivered"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bank_transfer"] },
+        "subtotal": { "type": "number" },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "items": { "type": "array" },
+        "customer": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "paymentMethod", "subtotal", "shipping", "total", "items", "customer", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration managed exclusively by the store admin.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "currencySymbol": { "type": "string", "maxLength": 8 },
+        "freeShippingThreshold": { "type": "number" },
+        "flatShippingFee": { "type": "number" },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "bannerText": { "type": "string", "maxLength": 240 },
+        "showBanner": { "type": "boolean" },
+        "categories": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "currencySymbol", "freeShippingThreshold", "flatShippingFee", "contactEmail", "bannerText", "showBanner", "categories", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store products and admin draft slots. Public can read/list only published products; admin has full CRUD."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII. Public can create validated Preparing orders; only admin can read, list, update, or delete."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store configuration document (ID: store). Public can get; only admin can create or update."
+    }
+  }
+}
