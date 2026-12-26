@@ -38,85 +38,87 @@ export function Hero({
         {/* Left column: Focal copy & primary CTA */}
         <div className="flex flex-col justify-between py-2 lg:col-span-5">
           <div>
-            <p className="text-xs font-medium tracking-[0.04em] text-[#525866]">
-              {eyebrow || 'Winter Collection · Everyday Home Goods'}
+            <p className="text-xs font-semibold tracking-[0.04em] text-[#F59E0B]">
+              {eyebrow || 'Roblox Blox Fruits · Verified Stock & Fast Trades'}
             </p>
             <h1
-              className="mt-4 font-display text-[#111827] font-medium leading-[1.08] tracking-[-0.02em]"
+              className="mt-4 font-display font-bold text-[#F8FAFC] leading-[1.05] tracking-[-0.025em]"
               style={{
-                fontSize: 'clamp(2.35rem, 4vw, 3.6rem)',
+                fontSize: 'clamp(2.45rem, 4.3vw, 3.75rem)',
                 textWrap: 'balance',
               }}
             >
-              {title || 'Quiet, durable objects for daily living.'}
+              {title || 'Mythical fruits, gamepasses, and raid gear.'}
             </h1>
-            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.65] text-[#525866] sm:text-base">
+            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.68] text-[#94A3B8] sm:text-base">
               {subtitle ||
-                'Thoughtfully made lighting, stoneware, textiles, and carry essentials designed to outlast trends and earn their place on your desk or table.'}
+                'Stock up on permanent Kitsune, Dragon, Dough, Leopard, and Dark Blade gamepasses. Place your order in seconds and receive your item directly through safe in-game trading.'}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 onClick={onShopClick}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F4C81] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0B3A63] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] focus-visible:ring-offset-2"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#F59E0B] px-6 py-2.5 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-[#D97706] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
               >
-                {buttonText || 'Shop Collection'}
-                <ArrowRight className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
+                {buttonText || 'Browse Fruits'}
+                <ArrowRight className="h-4 w-4 stroke-[2]" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={onStoryClick}
-                className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#111827] underline decoration-[#D1D5DB] underline-offset-4 transition-colors hover:decoration-[#111827] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81]"
+                className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#F8FAFC] underline decoration-[#334155] underline-offset-4 transition-colors hover:decoration-[#F59E0B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
               >
-                Our Craft
+                How Trading Works
               </button>
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#E5E7EB] pt-6">
+          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#1F2D4A] pt-6">
             <div>
-              <p className="text-lg font-semibold tabular-nums text-[#111827]">
-                {featuredProducts.length > 0 ? '48 hr' : '—'}
+              <p className="font-display text-xl font-bold tabular-nums text-[#F8FAFC]">
+                {featuredProducts.length > 0 ? '15 min' : '—'}
               </p>
-              <p className="mt-0.5 text-xs text-[#525866]">Dispatch window</p>
+              <p className="mt-0.5 text-xs text-[#94A3B8]">Avg. handoff</p>
             </div>
             <div>
-              <p className="text-lg font-semibold tabular-nums text-[#111827]">
-                30 days
+              <p className="font-display text-xl font-bold tabular-nums text-[#F8FAFC]">
+                Sea 2 / 3
               </p>
-              <p className="mt-0.5 text-xs text-[#525866]">Easy returns</p>
+              <p className="mt-0.5 text-xs text-[#94A3B8]">Private trades</p>
             </div>
             <div>
-              <p className="text-lg font-semibold text-[#111827]">COD</p>
-              <p className="mt-0.5 text-xs text-[#525866]">Pay on delivery</p>
+              <p className="font-display text-xl font-bold text-[#F8FAFC]">
+                Verified
+              </p>
+              <p className="mt-0.5 text-xs text-[#94A3B8]">Direct gifting</p>
             </div>
           </div>
         </div>
 
-        {/* Right column: Cohesive studio showcase */}
+        {/* Right column: Cohesive Blox Fruits artwork showcase */}
         {lead && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             <button
               type="button"
               onClick={() => onSelectProduct(lead)}
-              className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-lg bg-[#F1F2F4] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] sm:col-span-2 lg:col-span-1 lg:min-h-[420px]"
+              className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-xl border border-[#1F2D4A] bg-[#141E33] text-left transition-colors hover:border-[#F59E0B]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] sm:col-span-2 lg:col-span-1 lg:min-h-[430px]"
             >
               <SmartImage
                 src={lead.image}
                 alt={lead.name}
                 fallbackTitle={lead.name}
-                className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pt-14 pb-4">
-                <p className="text-xs font-medium text-white/80">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120]/95 via-[#0B1120]/55 to-transparent px-5 pt-16 pb-4">
+                <p className="text-xs font-medium text-[#F59E0B]">
                   {lead.category}
-                  <span className="mx-1.5" aria-hidden="true">·</span>
-                  <span className="tabular-nums">
+                  <span className="mx-1.5 text-[#94A3B8]" aria-hidden="true">·</span>
+                  <span className="tabular-nums text-[#F8FAFC]">
                     {formatMoney(lead.price, currencySymbol)}
                   </span>
                 </p>
-                <p className="mt-0.5 text-base font-medium text-white">
+                <p className="mt-0.5 font-display text-lg font-semibold text-[#F8FAFC]">
                   {lead.name}
                 </p>
               </div>
@@ -128,23 +130,23 @@ export function Hero({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectProduct(item)}
-                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#F1F2F4] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] lg:aspect-auto lg:h-full"
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#1F2D4A] bg-[#141E33] text-left transition-colors hover:border-[#F59E0B]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] lg:aspect-auto lg:h-full"
                 >
                   <SmartImage
                     src={item.image}
                     alt={item.name}
                     fallbackTitle={item.name}
-                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pt-12 pb-3.5">
-                    <p className="text-xs text-white/85">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120]/95 via-[#0B1120]/50 to-transparent px-4 pt-12 pb-3.5">
+                    <p className="text-xs text-[#F59E0B]">
                       {item.category}
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      <span className="tabular-nums">
+                      <span className="mx-1.5 text-[#94A3B8]" aria-hidden="true">·</span>
+                      <span className="tabular-nums text-[#F8FAFC]">
                         {formatMoney(item.price, currencySymbol)}
                       </span>
                     </p>
-                    <p className="mt-0.5 truncate text-sm font-medium text-white">
+                    <p className="mt-0.5 truncate font-display text-base font-semibold text-[#F8FAFC]">
                       {item.name}
                     </p>
                   </div>

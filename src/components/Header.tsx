@@ -20,18 +20,18 @@ export function Header({
   onNavigateSection,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 bg-[#FAFAFA]/95 backdrop-blur-sm border-b border-[#E5E7EB]">
+    <header className="sticky top-0 z-40 border-b border-[#1F2D4A] bg-[#0B1120]/95 backdrop-blur-md">
       {showBanner && bannerText.trim().length > 0 && (
-        <div className="bg-[#111827] text-white">
+        <div className="bg-[#F59E0B] text-[#0B1120]">
           <div className="mx-auto flex h-9 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
-            <p className="truncate text-xs tracking-[0.01em] text-white/90">
+            <p className="truncate text-xs font-semibold tracking-[0.01em] text-[#0B1120]">
               {bannerText}
             </p>
             <button
               type="button"
               onClick={onDismissBanner}
               aria-label="Dismiss announcement"
-              className="flex h-6 w-6 shrink-0 items-center justify-center text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#0B1120]/75 transition-colors hover:bg-[#0B1120]/10 hover:text-[#0B1120] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1120]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -47,15 +47,15 @@ export function Header({
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="font-display text-xl font-semibold tracking-tight text-[#111827] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81]"
+          className="font-display text-xl font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
         >
           {storeName}
         </a>
 
-        {/* Zone 2: Customer-only navigation links (zero admin exposure) */}
+        {/* Zone 2: Customer-only navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#525866]"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#94A3B8]"
         >
           <a
             href="#collection"
@@ -63,9 +63,9 @@ export function Header({
               e.preventDefault();
               onNavigateSection('collection');
             }}
-            className="hover:text-[#111827] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#F8FAFC] hover:underline decoration-[#F59E0B] underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
-            Shop
+            Fruits &amp; Passes
           </a>
           <a
             href="#story"
@@ -73,9 +73,9 @@ export function Header({
               e.preventDefault();
               onNavigateSection('story');
             }}
-            className="hover:text-[#111827] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#F8FAFC] hover:underline decoration-[#F59E0B] underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
-            Our Story
+            How It Works
           </a>
           <a
             href="#footer"
@@ -83,9 +83,9 @@ export function Header({
               e.preventDefault();
               onNavigateSection('footer');
             }}
-            className="hover:text-[#111827] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#F8FAFC] hover:underline decoration-[#F59E0B] underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
-            Contact
+            Support
           </a>
         </nav>
 
@@ -94,10 +94,10 @@ export function Header({
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-[#111827] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0F4C81] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] focus-visible:ring-offset-2"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#F59E0B] px-4 py-2 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-[#D97706] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
           >
-            <ShoppingBag className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
-            <span className="tabular-nums">Bag ({cartCount})</span>
+            <ShoppingBag className="h-4 w-4 stroke-[2]" aria-hidden="true" />
+            <span className="tabular-nums">Cart ({cartCount})</span>
           </button>
         </div>
       </div>

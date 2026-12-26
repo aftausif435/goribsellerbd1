@@ -184,8 +184,8 @@ export function AdminPanel({
     e.preventDefault();
     onUpdateSettings({
       ...draftSettings,
-      storeName: draftSettings.storeName.trim() || 'Kanso Goods',
-      currencySymbol: draftSettings.currencySymbol.trim() || '$',
+      storeName: draftSettings.storeName.trim() || 'BloxVault BD',
+      currencySymbol: draftSettings.currencySymbol.trim() || '৳',
       freeShippingThreshold: Math.max(
         0,
         Number(draftSettings.freeShippingThreshold) || 0
@@ -1245,7 +1245,7 @@ export function AdminPanel({
                           heroEyebrow: e.target.value,
                         })
                       }
-                      placeholder="Winter Collection · Everyday Home Goods"
+                      placeholder="Roblox Blox Fruits · Verified Stock & Fast Trades"
                       className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
                     />
                   </div>
@@ -1264,7 +1264,7 @@ export function AdminPanel({
                           heroTitle: e.target.value,
                         })
                       }
-                      placeholder="Quiet, durable objects for daily living."
+                      placeholder="Mythical fruits, gamepasses, and raid gear."
                       className="mt-1.5 min-h-[40px] w-full rounded-md border border-[#E5E7EB] px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
                     />
                   </div>

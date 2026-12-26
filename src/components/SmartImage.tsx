@@ -21,13 +21,13 @@ export function SmartImage({
   if (!resolvedSrc || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-2 bg-[#F1F2F4] text-[#525866] ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-[#141E33] text-[#94A3B8] ${className}`}
         role="img"
         aria-label={alt}
       >
         <Package className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
         {fallbackTitle && (
-          <span className="max-w-[80%] truncate px-3 text-center text-xs font-medium text-[#525866]">
+          <span className="max-w-[80%] truncate px-3 text-center text-xs font-medium text-[#94A3B8]">
             {fallbackTitle}
           </span>
         )}

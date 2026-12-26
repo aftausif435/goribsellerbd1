@@ -104,8 +104,8 @@ function serializeProduct(product: Product) {
 
 function serializeSettings(next: StoreSettings) {
   return {
-    storeName: (next.storeName || 'Kanso Goods').trim().slice(0, 80),
-    currencySymbol: (next.currencySymbol || '$').trim().slice(0, 8),
+    storeName: (next.storeName || 'BloxVault BD').trim().slice(0, 80),
+    currencySymbol: (next.currencySymbol || '৳').trim().slice(0, 8),
     freeShippingThreshold: Math.max(0, Number(next.freeShippingThreshold) || 0),
     flatShippingFee: Math.max(0, Number(next.flatShippingFee) || 0),
     contactEmail: (next.contactEmail || '').trim().slice(0, 160),
@@ -193,7 +193,7 @@ export default function App() {
     document.title =
       view === 'admin'
         ? `Admin — ${settings.storeName}`
-        : `${settings.storeName} — Everyday Objects & Modern Home Store`;
+        : `${settings.storeName} — Blox Fruits Shop, Gamepasses & Fast Trades`;
   }, [settings.storeName, view]);
 
   useEffect(() => {
@@ -588,7 +588,7 @@ export default function App() {
     const shipping =
       subtotal >= settings.freeShippingThreshold ? 0 : settings.flatShippingFee;
     const total = subtotal + shipping;
-    const orderNumber = `KG-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderNumber = `BV-${Math.floor(1000 + Math.random() * 9000)}`;
     const orderId = `${orderNumber}-${Date.now().toString(36)}`;
 
     const order: Order = {
@@ -661,17 +661,17 @@ export default function App() {
         const slotId = `slot-${now}-${i}`;
         const slot: Product = {
           id: slotId,
-          sku: `KG-SLOT-${String(slotNum).padStart(2, '0')}`,
-          name: `New Product Slot ${slotNum}`,
+          sku: `BV-SLOT-${String(slotNum).padStart(2, '0')}`,
+          name: `New Fruit Slot ${slotNum}`,
           category: defaultCat,
           status: 'draft',
           price: 0,
           stock: 0,
-          shortDescription: 'Draft slot ready to edit and publish.',
+          shortDescription: 'Draft listing ready to edit and publish.',
           description:
-            'Open Edit Details to add photos, pricing, description, and options.',
+            'Open Edit Details to add artwork, pricing, rarity, and trade options.',
           image: '',
-          variants: ['Standard'],
+          variants: ['Physical Trade'],
           specs: [],
         };
         batch.set(doc(db, 'products', slotId), serializeProduct(slot));
@@ -858,7 +858,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="animate-toast-in fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md bg-[#111827] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+            className="animate-toast-in fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-[#F59E0B]/40 bg-[#111A2E] px-4 py-2.5 text-sm font-medium text-[#F8FAFC] shadow-xl"
           >
             {toast}
           </div>
@@ -868,7 +868,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111827]">
+    <div className="min-h-screen bg-[#0B1120] text-[#F8FAFC]">
       <Header
         storeName={settings.storeName}
         cartCount={cartCount}
@@ -897,16 +897,16 @@ export default function App() {
         {/* Featured Collection Section */}
         <section
           id="collection"
-          className="mx-auto max-w-[1200px] border-t border-[#E5E7EB] px-5 py-14 sm:px-8 sm:py-20"
+          className="mx-auto max-w-[1200px] border-t border-[#1F2D4A] px-5 py-14 sm:px-8 sm:py-20"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-display text-3xl font-medium tracking-[-0.02em] text-[#111827] sm:text-4xl">
-                {settings.collectionTitle || 'Featured Collection'}
+              <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl">
+                {settings.collectionTitle || 'Featured Stock'}
               </h2>
-              <p className="mt-1.5 text-sm text-[#525866]">
-                <span className="tabular-nums">{filteredProducts.length}</span>{' '}
-                {filteredProducts.length === 1 ? 'item' : 'items'}
+              <p className="mt-1.5 text-sm text-[#94A3B8]">
+                <span className="tabular-nums font-medium text-[#F8FAFC]">{filteredProducts.length}</span>{' '}
+                {filteredProducts.length === 1 ? 'listing' : 'listings'}
                 {selectedCategory !== 'All' && (
                   <>
                     <span className="mx-1.5" aria-hidden="true">·</span>
@@ -922,7 +922,7 @@ export default function App() {
                 {!hasRemoteProducts && (
                   <>
                     <span className="mx-1.5" aria-hidden="true">·</span>
-                    <span>Preview catalog</span>
+                    <span>Preview stock</span>
                   </>
                 )}
               </p>
@@ -932,19 +932,19 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative flex-1 sm:w-56 sm:flex-none">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                   aria-hidden="true"
                 />
                 <label htmlFor="catalog-search" className="sr-only">
-                  Search products
+                  Search fruits and passes
                 </label>
                 <input
                   id="catalog-search"
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search objects..."
-                  className="min-h-[40px] w-full rounded-md border border-[#E5E7EB] bg-white pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0F4C81] focus:outline-none focus:ring-2 focus:ring-[#0F4C81]/15"
+                  placeholder="Search fruits, passes..."
+                  className="min-h-[40px] w-full rounded-lg border border-[#1F2D4A] bg-[#111A2E] pl-9 pr-3 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/20"
                 />
               </div>
 
@@ -955,7 +955,7 @@ export default function App() {
                 id="catalog-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="min-h-[40px] rounded-md border border-[#E5E7EB] bg-white px-3 text-sm text-[#111827] focus:border-[#0F4C81] focus:outline-none"
+                className="min-h-[40px] rounded-lg border border-[#1F2D4A] bg-[#111A2E] px-3 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price_asc">Price: Low to High</option>
@@ -967,10 +967,10 @@ export default function App() {
                 type="button"
                 onClick={() => setShowSavedOnly((prev) => !prev)}
                 aria-pressed={showSavedOnly}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md border px-3.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] ${
                   showSavedOnly
-                    ? 'border-[#0F4C81] bg-[#0F4C81] text-white'
-                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#111827]'
+                    ? 'border-[#F59E0B] bg-[#F59E0B] text-[#0B1120]'
+                    : 'border-[#1F2D4A] bg-[#111A2E] text-[#F8FAFC] hover:border-[#F59E0B]'
                 }`}
               >
                 <Heart
@@ -989,7 +989,7 @@ export default function App() {
             aria-label="Product categories"
             className="mt-6 flex items-center gap-1 overflow-x-auto pb-1"
           >
-            <div className="inline-flex items-center gap-1 rounded-lg bg-[#F1F2F4] p-1">
+            <div className="inline-flex items-center gap-1 rounded-lg border border-[#1F2D4A] bg-[#111A2E] p-1">
               {categoryTabs.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
@@ -999,10 +999,10 @@ export default function App() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C81] ${
+                    className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] ${
                       active
-                        ? 'bg-white text-[#111827] shadow-sm'
-                        : 'text-[#525866] hover:text-[#111827]'
+                        ? 'bg-[#F59E0B] text-[#0B1120]'
+                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                     }`}
                   >
                     {cat}
@@ -1014,11 +1014,11 @@ export default function App() {
 
           {/* 3-Column Product Grid */}
           {filteredProducts.length === 0 ? (
-            <div className="mt-12 rounded-lg border border-dashed border-[#D1D5DB] bg-white px-6 py-16 text-center">
-              <p className="text-base font-medium text-[#111827]">
-                No matching products found
+            <div className="mt-12 rounded-xl border border-dashed border-[#2A3B5E] bg-[#111A2E] px-6 py-16 text-center">
+              <p className="font-display text-base font-semibold text-[#F8FAFC]">
+                No matching fruits or passes found
               </p>
-              <p className="mt-1 text-sm text-[#525866]">
+              <p className="mt-1 text-sm text-[#94A3B8]">
                 Try clearing your search or category filter.
               </p>
               <button
@@ -1028,13 +1028,13 @@ export default function App() {
                   setSelectedCategory('All');
                   setShowSavedOnly(false);
                 }}
-                className="mt-5 min-h-[40px] rounded-md bg-[#111827] px-4 text-sm font-medium text-white hover:bg-[#0F4C81]"
+                className="mt-5 min-h-[40px] rounded-lg bg-[#F59E0B] px-4 text-sm font-semibold text-[#0B1120] hover:bg-[#D97706]"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -1094,7 +1094,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-toast-in fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md bg-[#111827] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+          className="animate-toast-in fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-[#F59E0B]/40 bg-[#111A2E] px-4 py-2.5 text-sm font-medium text-[#F8FAFC] shadow-xl"
         >
           {toast}
         </div>
