@@ -1,0 +1,6 @@
+{
+  "name": "Kanso Goods",
+  "description": "A clean, ready-to-run e-commerce storefront for everyday home objects with product browsing, cart, checkout, order history, and built-in store management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
