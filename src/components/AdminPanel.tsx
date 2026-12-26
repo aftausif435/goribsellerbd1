@@ -246,7 +246,12 @@ export function AdminPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${settings.storeName.toLowerCase().replace(/\s+/g, '-')}-backup.json`;
+    const safeName =
+      settings.storeName
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'store';
+    a.download = `${safeName}-backup.json`;
     a.click();
     URL.revokeObjectURL(url);
     onNotify('Store backup exported');
@@ -255,17 +260,69 @@ export function AdminPanel({
   const handleImportFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      onNotify('Backup file is too large (max 2 MB)');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result));
-        onImportBackup({
-          products: Array.isArray(parsed.products) ? parsed.products : undefined,
-          orders: Array.isArray(parsed.orders) ? parsed.orders : undefined,
-          settings: parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : undefined,
+        const parsed = JSON.parse(String(reader.result), (key, value) => {
+          if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+            return undefined;
+          }
+          return value;
         });
-        if (parsed.settings && typeof parsed.settings === 'object') {
-          setDraftSettings(parsed.settings);
+        if (!parsed || typeof parsed !== 'object') {
+          onNotify('Invalid backup file format');
+          return;
+        }
+        const safeProducts = Array.isArray(parsed.products)
+          ? parsed.products
+              .filter(
+                (p: unknown): p is Product =>
+                  typeof p === 'object' &&
+                  p !== null &&
+                  typeof (p as Product).id === 'string' &&
+                  typeof (p as Product).name === 'string' &&
+                  typeof (p as Product).price === 'number' &&
+                  Number.isFinite((p as Product).price) &&
+                  (p as Product).price >= 0
+              )
+              .slice(0, 100)
+          : undefined;
+        const rawSettings =
+          parsed.settings && typeof parsed.settings === 'object'
+            ? (parsed.settings as Record<string, unknown>)
+            : null;
+        const safeSettings: StoreSettings | undefined = rawSettings
+          ? {
+              storeName: String(rawSettings.storeName ?? settings.storeName).slice(0, 80),
+              currencySymbol: String(rawSettings.currencySymbol ?? settings.currencySymbol).slice(0, 8),
+              freeShippingThreshold: Math.max(0, Number(rawSettings.freeShippingThreshold) || 0),
+              flatShippingFee: Math.max(0, Number(rawSettings.flatShippingFee) || 0),
+              contactEmail: String(rawSettings.contactEmail ?? settings.contactEmail).slice(0, 160),
+              bannerText: String(rawSettings.bannerText ?? settings.bannerText).slice(0, 240),
+              showBanner: Boolean(rawSettings.showBanner ?? settings.showBanner),
+              categories: Array.isArray(rawSettings.categories)
+                ? rawSettings.categories.map(String).slice(0, 30).filter(Boolean)
+                : settings.categories,
+              heroEyebrow: typeof rawSettings.heroEyebrow === 'string' ? rawSettings.heroEyebrow.slice(0, 120) : settings.heroEyebrow,
+              heroTitle: typeof rawSettings.heroTitle === 'string' ? rawSettings.heroTitle.slice(0, 160) : settings.heroTitle,
+              heroSubtitle: typeof rawSettings.heroSubtitle === 'string' ? rawSettings.heroSubtitle.slice(0, 420) : settings.heroSubtitle,
+              heroButtonText: typeof rawSettings.heroButtonText === 'string' ? rawSettings.heroButtonText.slice(0, 48) : settings.heroButtonText,
+              collectionTitle: typeof rawSettings.collectionTitle === 'string' ? rawSettings.collectionTitle.slice(0, 80) : settings.collectionTitle,
+              storyTitle: typeof rawSettings.storyTitle === 'string' ? rawSettings.storyTitle.slice(0, 160) : settings.storyTitle,
+              storyBody: typeof rawSettings.storyBody === 'string' ? rawSettings.storyBody.slice(0, 1000) : settings.storyBody,
+            }
+          : undefined;
+        onImportBackup({
+          products: safeProducts,
+          settings: safeSettings,
+        });
+        if (safeSettings) {
+          setDraftSettings(safeSettings);
         }
         onNotify('Backup imported successfully');
       } catch {

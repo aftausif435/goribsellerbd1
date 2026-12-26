@@ -2,7 +2,7 @@ import { Plus, Trash2, Upload, X } from 'lucide-react';
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { STUDIO_IMAGE_PRESETS } from '../data/seed';
 import { Product, ProductSpec, ProductStatus } from '../types/store';
-import { SmartImage } from './SmartImage';
+import { isSafeImageUrl, SmartImage } from './SmartImage';
 
 interface ProductEditorModalProps {
   open: boolean;
@@ -105,6 +105,17 @@ export function ProductEditorModal({
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      setError('Please upload a JPG, PNG, or WebP image file.');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image file must be under 5 MB.');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== 'string') return;
@@ -117,8 +128,7 @@ export function ProductEditorModal({
         canvas.height = Math.max(1, Math.round(img.height * scale));
         const ctx = canvas.getContext('2d');
         if (!ctx) {
-          setImageUrl(reader.result as string);
-          setCustomImageInput('');
+          setError('Could not process that image file.');
           return;
         }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -137,13 +147,18 @@ export function ProductEditorModal({
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
   const handleApplyImageUrl = () => {
     const trimmed = customImageInput.trim();
-    if (trimmed) {
-      setImageUrl(trimmed);
+    if (!trimmed) return;
+    if (!isSafeImageUrl(trimmed) || !trimmed.startsWith('https://')) {
+      setError('Only secure https:// image URLs are allowed.');
+      return;
     }
+    setError('');
+    setImageUrl(trimmed);
   };
 
   const handleSpecChange = (
@@ -214,7 +229,7 @@ export function ProductEditorModal({
         description.trim() ||
         shortDescription.trim() ||
         'Detailed product description pending.',
-      image: imageUrl.trim(),
+      image: imageUrl.trim() && isSafeImageUrl(imageUrl.trim()) ? imageUrl.trim() : '',
       variants: variants.length > 0 ? variants : ['Standard'],
       specs: cleanedSpecs,
       featured: product?.featured ?? true,
@@ -531,7 +546,7 @@ export function ProductEditorModal({
                       Upload Image
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/jpeg,image/png,image/webp"
                         onChange={handleImageUpload}
                         className="sr-only"
                       />

@@ -30,6 +30,7 @@ import { Hero } from './components/Hero';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { StorySection } from './components/StorySection';
+import { isSafeImageUrl } from './components/SmartImage';
 import {
   DEFAULT_SETTINGS,
   INITIAL_PRODUCTS,
@@ -82,7 +83,10 @@ function serializeProduct(product: Product) {
     stock: Number.isFinite(product.stock) ? Math.max(0, Math.round(product.stock)) : 0,
     shortDescription: (product.shortDescription || '').trim().slice(0, 240),
     description: (product.description || '').trim().slice(0, 2000),
-    image: toStoredImageKey(product.image || '').slice(0, 540000),
+    image: (() => {
+      const stored = toStoredImageKey(product.image || '').slice(0, 540000);
+      return stored && isSafeImageUrl(stored) ? stored : '';
+    })(),
     variants: (product.variants || []).slice(0, 20).map((v) => String(v).slice(0, 60)),
     specs: (product.specs || [])
       .slice(0, 20)
@@ -435,6 +439,7 @@ export default function App() {
   };
 
   const handleAdminSignOut = async () => {
+    setOrders([]);
     await signOut(auth);
     showToast('Signed out');
   };
@@ -625,7 +630,8 @@ export default function App() {
           updatedAt: serverTimestamp(),
         });
       } catch (error) {
-        handleFirestoreError(error, OperationType.CREATE, `orders/${orderId}`);
+        console.error('Order submission failed:', error);
+        showToast('Could not save order right now. Please try again.');
       }
     })();
 

@@ -32,6 +32,21 @@ service cloud.firestore {
         && request.auth.token.email == 'aftausif435@gmail.com';
     }
 
+    function isSafeImageField(val) {
+      return val is string && val.size() <= 550000
+        && (
+          val == ''
+          || val.matches('^preset:[a-z0-9\\-]+$')
+          || val.matches('^https://.*')
+          || val.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')
+        );
+    }
+
+    function isValidEmailOrEmpty(val) {
+      return val is string && val.size() <= 160
+        && (val == '' || val.matches('^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$'));
+    }
+
     function isValidProduct(data) {
       return data.keys().hasAll([
           'sku', 'name', 'category', 'status', 'price', 'stock',
@@ -52,7 +67,7 @@ service cloud.firestore {
         && (!('badge' in data) || (data.badge is string && data.badge.size() <= 40))
         && data.shortDescription is string && data.shortDescription.size() <= 240
         && data.description is string && data.description.size() <= 2000
-        && data.image is string && data.image.size() <= 550000
+        && isSafeImageField(data.image)
         && data.variants is list && data.variants.size() <= 20
         && (data.variants.size() == 0 || data.variants[0] is string)
         && data.specs is list && data.specs.size() <= 20
@@ -76,7 +91,7 @@ service cloud.firestore {
         && data.currencySymbol is string && data.currencySymbol.size() >= 1 && data.currencySymbol.size() <= 8
         && data.freeShippingThreshold is number && data.freeShippingThreshold >= 0 && data.freeShippingThreshold <= 10000000
         && data.flatShippingFee is number && data.flatShippingFee >= 0 && data.flatShippingFee <= 1000000
-        && data.contactEmail is string && data.contactEmail.size() <= 160
+        && isValidEmailOrEmpty(data.contactEmail)
         && data.bannerText is string && data.bannerText.size() <= 240
         && data.showBanner is bool
         && data.categories is list && data.categories.size() >= 1 && data.categories.size() <= 30
@@ -96,7 +111,7 @@ service cloud.firestore {
         && c.keys().hasAll(['fullName', 'email', 'phone', 'address', 'city', 'postalCode'])
         && c.keys().hasOnly(['fullName', 'email', 'phone', 'address', 'city', 'postalCode'])
         && c.fullName is string && c.fullName.size() >= 1 && c.fullName.size() <= 120
-        && c.email is string && c.email.size() <= 160
+        && isValidEmailOrEmpty(c.email)
         && c.phone is string && c.phone.size() >= 3 && c.phone.size() <= 40
         && c.address is string && c.address.size() >= 1 && c.address.size() <= 260
         && c.city is string && c.city.size() >= 1 && c.city.size() <= 100
@@ -112,12 +127,13 @@ service cloud.firestore {
           'orderNumber', 'status', 'paymentMethod', 'subtotal', 'shipping',
           'total', 'items', 'customer', 'createdAt', 'updatedAt'
         ])
-        && data.orderNumber is string && data.orderNumber.size() >= 1 && data.orderNumber.size() <= 32 && data.orderNumber.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.orderNumber is string && data.orderNumber.size() >= 1 && data.orderNumber.size() <= 32 && data.orderNumber.matches('^(BV|KG)-[0-9]{4,8}$')
         && data.status in ['Preparing', 'Shipped', 'Delivered']
         && data.paymentMethod in ['cod', 'bank_transfer']
         && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 10000000
         && data.shipping is number && data.shipping >= 0 && data.shipping <= 1000000
         && data.total is number && data.total >= 0 && data.total <= 11000000
+        && data.total == data.subtotal + data.shipping
         && data.items is list && data.items.size() >= 1 && data.items.size() <= 50
         && data.items[0] is map
         && isValidCustomer(data.customer)

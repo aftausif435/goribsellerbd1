@@ -34,12 +34,16 @@ export function Footer({
             <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-[#94A3B8]">
               Mythical Blox Fruits, permanent gamepasses, and fast raid carries.
               Need help with an order or trade slot? Reach out at{' '}
-              <a
-                href={`mailto:${contactEmail}`}
-                className="text-[#F8FAFC] underline decoration-[#334155] underline-offset-4 hover:decoration-[#F59E0B]"
-              >
-                {contactEmail}
-              </a>
+              {/^[^\s@<>?#"']+@[^\s@<>?#"']+\.[^\s@<>?#"']+$/.test(contactEmail.trim()) ? (
+                <a
+                  href={`mailto:${encodeURIComponent(contactEmail.trim())}`}
+                  className="text-[#F8FAFC] underline decoration-[#334155] underline-offset-4 hover:decoration-[#F59E0B]"
+                >
+                  {contactEmail}
+                </a>
+              ) : (
+                <span className="text-[#F8FAFC]">{contactEmail}</span>
+              )}
               .
             </p>
           </div>

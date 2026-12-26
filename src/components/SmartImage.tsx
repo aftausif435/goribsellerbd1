@@ -18,15 +18,31 @@ const LEGACY_HOME_IMAGE_KEYS = [
   'preset:desk-clock',
 ];
 
-function resolveSafeSrc(src: string): string {
+const SAFE_DATA_IMAGE_PREFIX = /^data:image\/(jpeg|jpg|png|webp);base64,/i;
+
+export function isSafeImageUrl(src: string): boolean {
   const trimmed = (src || '').trim();
-  if (!trimmed) return '';
+  if (!trimmed) return false;
   if (
     LEGACY_HOME_IMAGE_KEYS.includes(trimmed) ||
     trimmed.includes('/src/assets/images/product_')
   ) {
-    return '';
+    return false;
   }
+  if (trimmed in BUNDLED_IMAGE_MAP) return true;
+  if (SAFE_DATA_IMAGE_PREFIX.test(trimmed)) return true;
+  if (trimmed.startsWith('./') || trimmed.startsWith('/assets/')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function resolveSafeSrc(src: string): string {
+  const trimmed = (src || '').trim();
+  if (!isSafeImageUrl(trimmed)) return '';
   return BUNDLED_IMAGE_MAP[trimmed] || trimmed;
 }
 
