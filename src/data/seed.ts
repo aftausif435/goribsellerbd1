@@ -1,4 +1,19 @@
 import { Order, Product, StoreSettings } from '../types/store';
+import deskLampImg from '../assets/images/product_desk_lamp_1798273906740.jpg';
+import mugSetImg from '../assets/images/product_stoneware_mug_set_1798273906442.jpg';
+import canvasToteImg from '../assets/images/product_canvas_tote_1798273908217.jpg';
+import pouroverImg from '../assets/images/product_pourover_carafe_1798273908168.jpg';
+import merinoThrowImg from '../assets/images/product_merino_throw_1798273908807.jpg';
+import deskClockImg from '../assets/images/product_steel_desk_clock_1798273903843.jpg';
+
+export const BUNDLED_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/product_desk_lamp_1798273906740.jpg': deskLampImg,
+  '/src/assets/images/product_stoneware_mug_set_1798273906442.jpg': mugSetImg,
+  '/src/assets/images/product_canvas_tote_1798273908217.jpg': canvasToteImg,
+  '/src/assets/images/product_pourover_carafe_1798273908168.jpg': pouroverImg,
+  '/src/assets/images/product_merino_throw_1798273908807.jpg': merinoThrowImg,
+  '/src/assets/images/product_steel_desk_clock_1798273903843.jpg': deskClockImg,
+};
 
 export const PRODUCT_CATEGORIES = [
   'Lighting',
@@ -11,27 +26,27 @@ export const PRODUCT_CATEGORIES = [
 export const STUDIO_IMAGE_PRESETS = [
   {
     label: 'Desk Lamp',
-    url: '/src/assets/images/product_desk_lamp_1798273906740.jpg',
+    url: deskLampImg,
   },
   {
     label: 'Stoneware Mugs',
-    url: '/src/assets/images/product_stoneware_mug_set_1798273906442.jpg',
+    url: mugSetImg,
   },
   {
     label: 'Canvas Tote',
-    url: '/src/assets/images/product_canvas_tote_1798273908217.jpg',
+    url: canvasToteImg,
   },
   {
     label: 'Pour-Over Carafe',
-    url: '/src/assets/images/product_pourover_carafe_1798273908168.jpg',
+    url: pouroverImg,
   },
   {
     label: 'Merino Throw',
-    url: '/src/assets/images/product_merino_throw_1798273908807.jpg',
+    url: merinoThrowImg,
   },
   {
     label: 'Desk Clock',
-    url: '/src/assets/images/product_steel_desk_clock_1798273903843.jpg',
+    url: deskClockImg,
   },
 ] as const;
 
@@ -59,7 +74,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription: 'Brushed steel column with warm dimmable LED bar.',
     description:
       'Machined from solid anodized aluminum and brushed stainless steel, this task lamp casts a balanced, flicker-free pool of warm light across desks and reading tables. The pivoting head adjusts silently with a single hand.',
-    image: '/src/assets/images/product_desk_lamp_1798273906740.jpg',
+    image: deskLampImg,
     variants: ['Matte Black / Steel', 'Brushed Silver', 'Graphite'],
     specs: [
       { label: 'Dimensions', value: '42 cm H × 16 cm base' },
@@ -79,7 +94,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription: 'Stackable set of two wheel-thrown ceramic mugs.',
     description:
       'Fired twice for a speckled matte exterior and smooth satin interior glaze. The wide flat base stacks cleanly in small cupboards, while the unglazed stoneware foot stays cool on wood surfaces.',
-    image: '/src/assets/images/product_stoneware_mug_set_1798273906442.jpg',
+    image: mugSetImg,
     variants: ['Slate & Chalk', 'All Chalk', 'All Slate Blue'],
     specs: [
       { label: 'Capacity', value: '320 ml each (set of 2)' },
@@ -100,7 +115,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription: 'Water-resistant 18 oz canvas with bridle leather straps.',
     description:
       'Built for daily commutes and weekend market runs, our upright tote stands open on its own for easy packing. Finished with hand-riveted full-grain leather straps, a reinforced double bottom, and an interior zip sleeve for a 15-inch laptop.',
-    image: '/src/assets/images/product_canvas_tote_1798273908217.jpg',
+    image: canvasToteImg,
     variants: ['Charcoal', 'Slate Navy', 'Storm Gray'],
     specs: [
       { label: 'Dimensions', value: '42 W × 35 H × 14 D cm' },
@@ -120,7 +135,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription: 'Heat-safe glass server with ribbed ceramic dripper.',
     description:
       'Designed for crisp, clean manual brews every morning. The ribbed matte obsidian cone regulates airflow for even extraction, pairing seamlessly with a marked 600 ml borosilicate glass carafe.',
-    image: '/src/assets/images/product_pourover_carafe_1798273908168.jpg',
+    image: pouroverImg,
     variants: ['Obsidian / Clear Glass', 'Chalk / Clear Glass'],
     specs: [
       { label: 'Volume', value: '600 ml server (2–4 cups)' },
@@ -141,7 +156,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription: 'Breathable two-tone merino blanket with hand-knotted fringe.',
     description:
       'Loomed from extra-fine mulesing-free merino wool in an airy basketweave that keeps warmth without bulk. Equally suited draped across a sofa arm or layered at the foot of the bed.',
-    image: '/src/assets/images/product_merino_throw_1798273908807.jpg',
+    image: merinoThrowImg,
     variants: ['Charcoal / Mist', 'Oat / Fog', 'Deep Navy / Ash'],
     specs: [
       { label: 'Dimensions', value: '140 × 200 cm incl. fringe' },
@@ -162,7 +177,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription: 'Sweep-quartz tabletop clock in brushed aluminum.',
     description:
       'A quiet counterweight to glowing screens. CNC-turned from solid aluminum with a deep matte dial, applied baton indices, and a completely silent continuous sweep movement powered by one AA battery.',
-    image: '/src/assets/images/product_steel_desk_clock_1798273903843.jpg',
+    image: deskClockImg,
     variants: ['Silver / Obsidian Dial', 'Matte Black / Slate Dial'],
     specs: [
       { label: 'Diameter', value: '11.5 cm × 4.8 cm depth' },
@@ -190,7 +205,7 @@ export const INITIAL_ORDERS: Order[] = [
         variant: 'Matte Black / Steel',
         price: 148,
         quantity: 1,
-        image: '/src/assets/images/product_desk_lamp_1798273906740.jpg',
+        image: deskLampImg,
       },
       {
         productId: 'stoneware-mug-pair',
@@ -198,7 +213,7 @@ export const INITIAL_ORDERS: Order[] = [
         variant: 'Slate & Chalk',
         price: 44,
         quantity: 1,
-        image: '/src/assets/images/product_stoneware_mug_set_1798273906442.jpg',
+        image: mugSetImg,
       },
     ],
     customer: {

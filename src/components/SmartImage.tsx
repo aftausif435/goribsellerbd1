@@ -1,5 +1,6 @@
 import { Package } from 'lucide-react';
 import { useState } from 'react';
+import { BUNDLED_IMAGE_MAP } from '../data/seed';
 
 interface SmartImageProps {
   src: string;
@@ -15,8 +16,9 @@ export function SmartImage({
   fallbackTitle,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = BUNDLED_IMAGE_MAP[src] || src;
 
-  if (!src || failed) {
+  if (!resolvedSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center gap-2 bg-[#F1F2F4] text-[#525866] ${className}`}
@@ -35,7 +37,7 @@ export function SmartImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
